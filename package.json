@@ -1,0 +1,56 @@
+{
+  "name": "linecounter",
+  "version": "1.0.0",
+  "description": "A fast, modern desktop app for counting lines of code in projects",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "build": "npx electron-builder --win portable"
+  },
+  "keywords": [
+    "lines",
+    "counter",
+    "code",
+    "electron"
+  ],
+  "author": "Hassang <hassanganari@gmail.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "build": {
+    "appId": "com.linecounter.app",
+    "productName": "LineCounter",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "renderer/icon.ico"
+    },
+    "portable": {
+      "artifactName": "LineCounter-Portable.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "asar": true
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "homepage": "https://github.com/Hassang/LineCounter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hassang/LineCounter.git"
+  }
+}
